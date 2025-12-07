@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fintech-backend
+  namespace: fintech
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fintech-backend
+  template:
+    metadata:
+      labels:
+        app: fintech-backend
+    spec:
+      containers:
+        - name: backend
+          image: 108782054921.dkr.ecr.us-east-1.amazonaws.com/fintech-backend:1
+          ports:
+            - containerPort: 3000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fintech-backend-svc
+  namespace: fintech
+spec:
+  selector:
+    app: fintech-backend
+  ports:
+    - port: 3000
+      targetPort: 3000
+  type: ClusterIP

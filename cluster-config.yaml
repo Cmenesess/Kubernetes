@@ -1,0 +1,11 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: fintech-cluster
+  region: us-east-1
+
+managedNodeGroups:
+  - name: ng
+    instanceType: t3.small
+    desiredCapacity: 1
